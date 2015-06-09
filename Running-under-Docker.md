@@ -28,7 +28,7 @@ I did the following, despite feeling a bit clunky.  There's probably a better wa
 
 For whatever reason, the default ssh transport does not seem to work.  I ended up getting errors such as [these](https://gist.github.com/tleyden/6a40b3e2a34b285358c1).
 
-To use the paramiko ssh library, add this line to `ansible/playbooks/ansible.cfg`:
+To use the paramiko ssh library, add this line to `/root/perfcluster-aws/ansible/playbooks/ansible.cfg`:
 
 ```
 transport = paramiko
