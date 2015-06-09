@@ -34,6 +34,8 @@ To use the paramiko ssh library, add this line to `/root/perfcluster-aws/ansible
 transport = paramiko
 ```
 
+under the `host_key_checking = False` line.
+
 ## Continue README
 
 Follow the steps in the rest of the README, it should all be the same from here.
