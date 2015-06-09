@@ -38,4 +38,4 @@ under the `host_key_checking = False` line.
 
 ## Continue README
 
-Follow the steps in the rest of the [README](https://github.com/couchbaselabs/perfcluster-aws/blob/master/README.md), except for the **Install Prerequisites** section, which is no longer needed.
+Follow the steps in the rest of the [README](https://github.com/couchbaselabs/perfcluster-aws/blob/master/README.md), except for the **Python Dependencies** section, which is no longer needed.
