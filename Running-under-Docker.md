@@ -15,6 +15,13 @@ You should now see a new prompt:
 root@c1c1403499c3:/#
 ```
 
+## Refresh code
+
+```
+$ cd ~/perfcluster-aws
+$ git pull
+```
+
 ## Copy your ssh keys into the container
 
 I did the following, despite feeling a bit clunky.  There's probably a better way:
