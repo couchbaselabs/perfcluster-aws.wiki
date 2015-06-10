@@ -41,7 +41,13 @@ There's probably a better way:
 
 ## Verify SSH key
 
-Verify by finding one of the hostnames and running `ansible ec2-54-237-94-9.compute-1.amazonaws.com -i inventory -m ping -u centos` (replacing ec2-54.. with actual hostname)
+Verify by finding one of the hostnames and running 
+
+```
+ansible ec2-54-237-94-9.compute-1.amazonaws.com -i inventory -m ping -u centos
+``` 
+
+(replacing ec2-54.. with actual hostname)
 
 ## Continue README
 
