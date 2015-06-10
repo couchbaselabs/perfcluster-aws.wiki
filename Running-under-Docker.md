@@ -34,3 +34,7 @@ I did the following, despite feeling a bit clunky.  There's probably a better wa
 ## Continue README
 
 Follow the steps in the rest of the [README](https://github.com/couchbaselabs/perfcluster-aws/blob/master/README.md), except for the **Python Dependencies** section, which is no longer needed.
+
+## Known issues
+
+* [ControlPersist + CoreOS issue](https://github.com/coreos/bugs/issues/376)
