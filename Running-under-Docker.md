@@ -38,7 +38,10 @@ There's probably a better way:
     - authorized_key: user=centos key="{{ lookup('file', '~/Desktop/docker_id_rsa.pub') }}"
 ```
 * Run `ansible-playbook -l $KEYNAME putkey.yml`
-* Verify by finding one of the hostnames and running `ansible ec2-54-237-94-9.compute-1.amazonaws.com -i inventory -m ping -u centos` (replacing ec2-54.. with actual hostname)
+
+## Verify SSH key
+
+Verify by finding one of the hostnames and running `ansible ec2-54-237-94-9.compute-1.amazonaws.com -i inventory -m ping -u centos` (replacing ec2-54.. with actual hostname)
 
 ## Continue README
 
