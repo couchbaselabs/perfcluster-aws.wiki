@@ -24,12 +24,20 @@ $ git pull
 
 ## Copy your ssh keys into the container
 
-I did the following, despite feeling a bit clunky.  There's probably a better way:
+There's probably a better way:
 
 * Inside the container, run `ssh-keygen`
-* Overwrite the contents of the following files with the actual keys from your workstation
-    * `/root/.ssh/id_rsa`
-    * `/root/.ssh/id_rsa.pub` 
+* Download the `~/.ssh/id_rsa.pub` file locally to `~/Desktop/docker_id_rsa.pub`
+* Save this into a playbook called putkey.yml:
+
+```
+---
+- hosts: tag_Type_syncgateway:tag_Type_gateload:tag_Type_couchbaseserver
+  remote_user: centos
+  tasks:
+    - authorized_key: user=centos key="{{ lookup('file', '~/Desktop/docker_id_rsa.pub') }}"
+```
+* Run `ansible-playbook -l $KEYNAME putkey.yml`
 
 ## Continue README
 
