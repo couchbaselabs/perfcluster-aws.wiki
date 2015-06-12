@@ -24,8 +24,6 @@ $ git pull
 
 ## Copy your ssh keys into the container
 
-There's probably a better way:
-
 * Inside the container, run `ssh-keygen`
 * Download the `~/.ssh/id_rsa.pub` file locally to `~/Desktop/docker_id_rsa.pub`
 * Save this into a playbook called putkey.yml:
