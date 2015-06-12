@@ -43,7 +43,7 @@ but since you want to also be able to connect to your cluster from inside the do
 
 ## Verify SSH key
 
-Verify by finding one of the hostnames and running 
+Verify by finding one of the hostnames and running the following command inside your docker container:
 
 ```
 ansible ec2-54-237-94-9.compute-1.amazonaws.com -i inventory -m ping -u centos
