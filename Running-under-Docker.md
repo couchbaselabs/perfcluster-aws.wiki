@@ -22,20 +22,24 @@ $ cd ~/perfcluster-aws
 $ git pull
 ```
 
-## Copy your ssh keys into the container
+## SSH keys
 
-* Inside the container, run `ssh-keygen`
-* Download the `~/.ssh/id_rsa.pub` file locally to `~/Desktop/docker_id_rsa.pub`
-* Save this into a playbook called putkey.yml:
+### Method 1: Copy your key inside the docker container
 
-```
----
-- hosts: tag_Type_syncgateway:tag_Type_gateload:tag_Type_couchbaseserver
-  remote_user: centos
-  tasks:
-    - authorized_key: user=centos key="{{ lookup('file', '~/Desktop/docker_id_rsa.pub') }}"
-```
-* Run `ansible-playbook -l $KEYNAME putkey.yml`
+Use `docker cp` to copy your keys inside your container.
+
+* You may need to create the `~/.ssh` folder
+* You will need to have the correct permissions on `~/.ssh` and all files under it
+
+### Method 2: Generate a new key inside docker container and authorize key on all AWS instances
+
+Lets say you have a key on your osx workstation called you_id_rsa_osx, and you’ve created a docker container and inside your docker container you’ve created a second key, called you_id_rsa_docker.  You started the cluster on your OSX workstation, and used the you_id_rsa_osx as the key in the aws cloudformation settings.  
+
+but since you want to also be able to connect to your cluster from inside the docker container, you need to get the you_id_rsa_docker into all of the aws instances.  The way you can do that is:
+
+* Save you_id_rsa_docker somewhere on your osx workstation
+* Update the `putkey.yml` file to point to the you_id_rsa_docker file
+* `ansible-playbook -l $KEYNAME putkey.yml`
 
 ## Verify SSH key
 
