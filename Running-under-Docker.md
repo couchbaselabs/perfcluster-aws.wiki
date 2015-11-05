@@ -9,13 +9,9 @@ See [Docker installation documentation](https://docs.docker.com/installation/)
 $ docker run -ti tleyden5iwx/sync-gateway-tests /bin/bash
 ```
 
-You should now see a new prompt: 
+The rest of the commands should be run **inside** the container created in the previous step.
 
-```shell
-root@c1c1403499c3:/#
-```
-
-## Refresh code
+## Clone Repo
 
 ```
 $ cd /opt
