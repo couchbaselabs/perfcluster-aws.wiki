@@ -26,10 +26,40 @@ In order to be able to ssh from your container into any of the hosts on AWS usin
 
 ### Method 1: Copy your key inside the docker container
 
-Use `docker cp` to copy your keys inside your container.
+Assume that in your container, you already have these keys:
 
-* You may need to create the `~/.ssh` folder
-* You will need to have the correct permissions on `~/.ssh` and all files under it
+```
+[root@87ff5502835a .ssh]# ls -alh /root/.ssh
+total 28K
+drwx------ 2 root root 4.0K Nov  5 19:53 .
+dr-xr-x--- 6 root root 4.0K Nov  5 19:31 ..
+-rw------- 1 root root 1.7K Nov  5 18:56 id_rsa
+-rw-r--r-- 1 root root  399 Nov  5 18:56 id_rsa.pub
+-rw-r--r-- 1 root root 1.7K Nov  5 19:40 known_hosts
+```
+
+Use `docker cp` or any other method to copy your keys inside your container.  Assuming your aws keypair is named `tleyden`, you would want to name your ssh keys similarly, and so would end up with:
+
+```
+[root@87ff5502835a .ssh]# ls -alh /root/.ssh
+total 28K
+drwx------ 2 root root 4.0K Nov  5 19:53 .
+dr-xr-x--- 6 root root 4.0K Nov  5 19:31 ..
+-rw------- 1 root root 1.7K Nov  5 18:56 id_rsa
+-rw-r--r-- 1 root root  399 Nov  5 18:56 id_rsa.pub
+-rw------- 1 root root 1.7K Nov  5 19:52 id_rsa_tleyden
+-rw-r--r-- 1 root root  401 Nov  5 19:53 id_rsa_tleyden.pub
+-rw-r--r-- 1 root root 1.7K Nov  5 19:40 known_hosts
+```
+
+Now, you have to tell your ssh client to use that key with these steps:
+
+```
+$ ssh-agent
+$ ssh-add id_rsa_tleyden
+$ eval "$(ssh-agent)"
+$ ssh-add id_rsa_tleyden
+```
 
 ### Method 2: Generate a new key inside docker container and authorize key on all AWS instances
 
