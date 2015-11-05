@@ -18,6 +18,10 @@ $ cd /opt
 $ git clone https://github.com/couchbaselabs/perfcluster-aws.git
 ```
 
+## Copy SSH key from Host -> Container
+
+In order to be able to ssh from your container into any of the hosts on AWS using public key auth, which is required to run most of the ansible commands, you will need to have an ssh keypair in your container that corresponds to your registered AWS key.   This assumes that ssh keypair is on your host in `~/.ssh/id_rsa` .
+
 ## SSH keys
 
 ### Method 1: Copy your key inside the docker container
@@ -51,6 +55,3 @@ ansible ec2-54-237-94-9.compute-1.amazonaws.com -i inventory -m ping -u centos
 
 Follow the steps in the rest of the [README](https://github.com/couchbaselabs/perfcluster-aws/blob/master/README.md), except for the **Python Dependencies** section, which is no longer needed.
 
-## Known issues
-
-* [ControlPersist + CoreOS issue](https://github.com/coreos/bugs/issues/376)
