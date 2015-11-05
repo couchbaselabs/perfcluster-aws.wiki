@@ -6,7 +6,7 @@ See [Docker installation documentation](https://docs.docker.com/installation/)
 ## Start a container
 
 ```shell
-$ docker run -ti tleyden5iwx/perfcluster-aws /bin/bash
+$ docker run -ti tleyden5iwx/sync-gateway-tests /bin/bash
 ```
 
 You should now see a new prompt: 
@@ -18,8 +18,8 @@ root@c1c1403499c3:/#
 ## Refresh code
 
 ```
-$ cd ~/perfcluster-aws
-$ git pull
+$ cd /opt
+$ git clone https://github.com/couchbaselabs/perfcluster-aws.git
 ```
 
 ## SSH keys
