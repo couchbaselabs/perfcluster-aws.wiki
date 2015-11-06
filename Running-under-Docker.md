@@ -55,10 +55,8 @@ dr-xr-x--- 6 root root 4.0K Nov  5 19:31 ..
 Now, you have to tell your ssh client to use that key with these steps:
 
 ```
-$ ssh-agent
-$ ssh-add id_rsa_tleyden
 $ eval "$(ssh-agent)"
-$ ssh-add id_rsa_tleyden
+$ ssh-add ~/.ssh/id_rsa_tleyden
 ```
 
 ### Method 2: Generate a new key inside docker container and authorize key on all AWS instances
